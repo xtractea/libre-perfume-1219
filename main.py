@@ -2,14 +2,14 @@
 
 Built from the publicly known note family only -- lavender and citrus on
 top, orange blossom and jasmine in the heart, musk/vanilla/cedar below --
-with my own gram amounts for a beginner's 30 g batch.
+with my own gram amounts, tuned for a beginner's first 30 g batch.
 """
 import os
 from pathlib import Path
 
 SECTIONS = [
     ("Libre-Inspired Kitchen Perfume (30 g bottle)",
-     "Original interpretation of the public notes; not the brand formula."),
+     "My original take on the public notes; not the brand formula."),
     ("Ingredients (grams)",
      "Perfumer's alcohol 24.0; lavender oil 1.8; mandarin oil 0.9; "
      "blackcurrant bud absolute 0.3; petitgrain oil 0.6; orange blossom "
@@ -17,12 +17,12 @@ SECTIONS = [
      "absolute 0.4; cedarwood oil 0.2. Total 30.0 g."),
     ("Steps",
      "1) Weigh the alcohol into a clean glass bottle. 2) Add base notes "
-     "(musk, vanilla, cedar), swirl. 3) Add heart notes (orange blossom, "
-     "jasmine, half the lavender), swirl. 4) Add top notes (rest of "
-     "lavender, mandarin, blackcurrant, petitgrain). 5) Cap, shake 30 "
-     "seconds, macerate in a dark cupboard 14 days, shaking daily, then "
-     "cure 7 more days. 6) Chill overnight, coffee-filter into a spray "
-     "bottle; the lavender should read first, vanilla last."),
+     "(musk, vanilla, cedar), swirl gently. 3) Add heart notes (orange "
+     "blossom, jasmine, half the lavender), swirl. 4) Add top notes "
+     "(rest of lavender, mandarin, blackcurrant, petitgrain). 5) Cap, "
+     "shake 30 seconds, macerate in a dark cupboard 14 days, shaking "
+     "daily, then cure 7 more days. 6) Chill overnight, coffee-filter "
+     "into a spray bottle; lavender should read first, vanilla last."),
     ("Safety",
      "Patch-test one spray on the inner elbow and wait 24 hours before "
      "wearing; keep away from eyes, broken skin, children and flames."),
@@ -43,6 +43,7 @@ def main():
         dest = Path(os.environ["MAKEFUN_OUTPUT_DIR"]) / "entry.txt"
     else:
         dest = Path("entry.txt")
+    dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(text + "\n", encoding="utf-8")
     print(text)
 
